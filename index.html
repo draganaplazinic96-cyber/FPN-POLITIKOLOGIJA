@@ -682,11 +682,12 @@ transition: color 0.15s, border-color 0.15s;
 
 <style>
 /* преглед за лаптоп */
-#filter-bar { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; width:100%; position:relative; z-index:1; }
-#filter-bar button { font-family:'DM Mono',monospace; font-size:11px; padding:6px 14px; border-radius:20px; cursor:pointer; background:var(--card); color:var(--subtext); border:1px solid var(--border); }
-#filter-bar button.on { color:var(--accent); border-color:var(--accent); background:rgba(200,168,108,0.12); }
-.btn-open, .btn-cancel { display:none; }
-.pass-form { display:contents; }
+.btn-open { display:inline-block; font-family:'DM Mono',monospace; font-size:10px; padding:5px 12px; border-radius:8px; cursor:pointer; background:rgba(107,165,133,0.1); color:var(--green); border:1px solid rgba(107,165,133,0.4); }
+.btn-cancel { display:none; background:none; border:0; color:var(--subtext); cursor:pointer; font-size:13px; font-family:'DM Mono',monospace; }
+.actions .pass-form { display:none; }
+.actions.open .pass-form { display:contents; }
+.actions.open > .toggle-chip, .actions.open > .btn-open, .actions.open > .btn-unenroll { display:none; }
+.actions.open .btn-cancel { display:inline-block; }
 @media (min-width: 900px) {
   .eindex-wrap { padding:10px 24px 12px; }
   .eindex-card { padding:14px 22px; align-items:center; }
@@ -703,7 +704,6 @@ transition: color 0.15s, border-color 0.15s;
   #dashboard .dash-card .num { font-size:18px; }
   #dashboard .dash-avg-wrap { grid-column:2; grid-row:1; width:auto; border-top:0; padding:0; }
   #dashboard .progress-wrap { grid-column:1 / -1; grid-row:2; justify-self:center; width:640px; }
-  #filter-bar { grid-column:1 / -1; grid-row:3; }
   .content { max-width:1240px !important; }
   table { table-layout:fixed; width:100%; }
   th, td { padding:6px 8px !important; }
@@ -715,11 +715,131 @@ transition: color 0.15s, border-color 0.15s;
   .actions .passed-summary-grade { display:none; }
   .actions .elective-chooser { flex-direction:row; align-items:center; gap:6px; width:auto; flex:1; min-width:0; }
   .actions .elective-chooser select { min-width:0; flex:1; }
-  .btn-open { display:inline-block; font-family:'DM Mono',monospace; font-size:10px; padding:5px 12px; border-radius:8px; cursor:pointer; background:rgba(107,165,133,0.1); color:var(--green); border:1px solid rgba(107,165,133,0.4); }
-  .actions .pass-form { display:none; }
-  .actions.open .pass-form { display:contents; }
-  .actions.open > .toggle-chip, .actions.open > .btn-open, .actions.open > .btn-unenroll { display:none; }
-  .actions.open .btn-cancel { display:inline-block; background:none; border:0; color:var(--subtext); cursor:pointer; font-size:13px; }
+}
+</style>
+<style>
+/* телефон */
+@media (max-width: 700px) {
+  html { -webkit-text-size-adjust:100%; }
+  body { padding-bottom:calc(40px + env(safe-area-inset-bottom)); }
+  #backup-menu-wrap { position:absolute; top:10px; right:10px; }
+  .eindex-wrap { padding:10px 12px 12px; }
+  .eindex-card { flex-direction:column; align-items:center; text-align:center; padding:16px; gap:10px; }
+  .eindex-photo-wrap { width:92px; height:116px; }
+  .eindex-top-row { justify-content:center; margin-bottom:6px; }
+  .eindex-program { margin-bottom:10px; }
+  .eindex-divider-strip { margin-bottom:10px; }
+  .eindex-fields { grid-template-columns:1fr 1fr; gap:8px 14px; margin-bottom:0; text-align:left; }
+  .eindex-foot-row { display:none; }
+
+  #dashboard { padding:12px !important; gap:10px !important; display:grid !important; grid-template-columns:repeat(3,1fr); }
+  #dashboard .dash-row, #dashboard .dash-group { display:contents; }
+  #dashboard .dash-divider { display:none; }
+  #dashboard .dash-card { min-width:0; width:100%; padding:9px 4px; }
+  #dashboard .dash-card .num { font-size:20px; }
+  #dashboard .dash-card .lbl { font-size:8.5px; letter-spacing:0.05em; }
+  #dashboard .dash-avg-wrap { display:block; width:auto; border:0; padding:0; grid-column:3; grid-row:2; }
+  #dashboard .progress-wrap { grid-column:1 / -1; grid-row:3; max-width:none; }
+
+  .content { padding:0 10px !important; margin-top:6px !important; }
+  .year-title { font-size:18px; gap:8px; margin-bottom:8px; }
+  .year-title::after { display:none; }
+  table, tbody { display:block; width:100%; }
+  table { background:none !important; border:0 !important; overflow:visible !important; }
+  thead { display:none; }
+  tbody tr { display:grid; grid-template-columns:auto auto auto 1fr auto; column-gap:10px; align-items:center;
+    background:var(--card); border:1px solid var(--border); border-radius:10px; margin-bottom:8px; padding:11px 12px; }
+  tbody tr.row-passed { border-left:3px solid rgba(107,165,133,0.6); }
+  tbody tr.row-enrolled { border-left:3px solid rgba(195,154,82,0.6); }
+  tbody tr.sem-divider { border-top:2px solid var(--accent); }
+  tbody tr.sem-divider td { border-top:0 !important; }
+  button { -webkit-tap-highlight-color:transparent; }
+  tbody tr td, tbody tr td:first-child { display:block; padding:0 !important; border:0 !important; background:none !important; box-shadow:none !important; text-align:left !important; }
+  tr td:nth-child(1) { grid-column:1 / 5; grid-row:1; }
+  tr td:nth-child(2) { grid-column:1; grid-row:2; }
+  tr td:nth-child(3) { grid-column:2; grid-row:2; }
+  tr td:nth-child(4) { grid-column:3; grid-row:2; font-size:10.5px !important; }
+  tr td:nth-child(2)::before { content:'сем. '; }
+  tr td:nth-child(4)::after { content:' ЕСПБ'; }
+  tr td:nth-child(5) { grid-column:5; grid-row:1 / 3; display:none !important; }
+  tr.row-passed td:nth-child(5) { display:block !important; font-size:20px; text-align:right !important; }
+  tr.row-passed[data-id="akad-vest"] td:nth-child(5) { font-size:12px; }
+  tr td:nth-child(6) { grid-column:1 / -1; grid-row:3; margin-top:7px; }
+  tr.row-passed td:nth-child(6) { display:none !important; }
+  tr td:nth-child(7) { grid-column:1 / -1; grid-row:4; margin-top:8px; }
+  .subject-name { font-size:14px; }
+  .subject-sub { font-size:10.5px; }
+
+  td .actions { flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:8px; min-width:0; }
+  .actions .toggle-chip, .actions .btn-open, .actions .btn-primary-pill, .actions .btn-confirm-elective { min-height:40px; display:inline-flex; align-items:center; }
+  .actions .toggle-chip-text, .actions .btn-open, .actions .btn-primary-pill, .actions .btn-confirm-elective { font-size:12px; }
+  .actions .btn-unenroll { margin-left:auto; padding:10px 0; font-size:11px; }
+  .actions .passed-summary { display:flex; flex-direction:row; align-items:center; }
+  .actions .passed-summary-grade { display:none; }
+  .actions .btn-undo { margin-left:auto; padding:6px 0; }
+  .actions .elective-chooser { width:100%; flex-direction:column; align-items:stretch; gap:8px; }
+  .actions select { font-size:16px !important; min-height:42px; width:100%; }
+  .actions.open .pass-form { display:flex; flex-direction:column; gap:8px; width:100%; }
+  .actions.open .btn-confirm-pass-inner { display:flex; justify-content:center; align-items:center; min-height:42px; font-size:12px; }
+  .actions.open .btn-cancel { min-height:36px; }
+}
+</style>
+<style>
+/* лаптоп: скоро цела ширина, крупно */
+@media (min-width: 900px) {
+  td .badge { width:auto !important; min-width:0 !important; max-width:none !important; display:inline-block !important; height:auto !important; }
+}
+@media (min-width: 1000px) {
+  :root { --u: clamp(11px, 1.09vw, 19px); }
+  #backup-menu-wrap { top:6px; right:3px; }
+  .eindex-wrap { padding-right:3vw !important; padding-left:3vw !important; }
+  .eindex-wrap, #dashboard, .content { padding-left:2.5vw !important; padding-right:2.5vw !important; }
+  .content { max-width:none !important; width:100%; }
+
+  .eindex-wrap { padding-top:24px; padding-bottom:20px; }
+  .eindex-card { max-width:none; padding:2.2vw 2.6vw; gap:2.6vw; align-items:center; }
+  .eindex-photo-wrap { width:17vw; height:21.5vw; max-width:300px; max-height:380px; border-radius:14px; }
+  .eindex-badge { font-size:calc(var(--u)*0.85); padding:5px 14px; }
+  .eindex-number, .eindex-number span { font-size:calc(var(--u)*1.2); }
+  .eindex-name { font-size:calc(var(--u)*3); margin:8px 0 6px; }
+  .eindex-program { font-size:calc(var(--u)*1.25); margin-bottom:1.4vw; }
+  .eindex-divider-strip { margin-bottom:1.4vw; }
+  .eindex-fields { grid-template-columns:1fr 1fr; gap:1.4vw 2vw; }
+  .eindex-field-lbl { font-size:calc(var(--u)*0.85); }
+  .eindex-field-val { font-size:calc(var(--u)*1.35); }
+
+  #dashboard { display:grid !important; grid-template-columns:repeat(6,1fr); gap:14px !important; padding-top:20px !important; padding-bottom:20px !important; }
+  #dashboard .dash-row, #dashboard .dash-group { display:contents; }
+  #dashboard .dash-divider { display:none; }
+  #dashboard .dash-card { width:100%; min-width:0; padding:1.4vw 6px; border-radius:12px; }
+  #dashboard .dash-card .num { font-size:calc(var(--u)*3); }
+  #dashboard .dash-card .lbl { font-size:calc(var(--u)*0.85); margin-top:8px; letter-spacing:0.06em; }
+  #dashboard .dash-avg-wrap { display:block; grid-column:6; grid-row:1; width:auto; border:0; padding:0; }
+  #dashboard .dash-avg-wrap .dash-card { height:100%; }
+  #dashboard .progress-wrap { grid-column:1 / -1; grid-row:2; width:100%; max-width:none; }
+  .progress-bar-bg { height:14px; }
+  .progress-lbl { font-size:var(--u); margin-top:8px; }
+
+  .year-title { font-size:calc(var(--u)*2); margin-bottom:16px; }
+  .year-title span[style] { font-size:var(--u) !important; }
+  .year-ratio { font-size:calc(var(--u)*1.05); }
+  .year-status { font-size:calc(var(--u)*0.85); }
+  table { table-layout:fixed; width:100%; }
+  th { font-size:calc(var(--u)*0.85); }
+  th, td { padding:14px 8px !important; }
+  th:nth-child(1) { width:30%; } th:nth-child(2) { width:4%; } th:nth-child(3) { width:7%; } th:nth-child(4) { width:5%; }
+  th:nth-child(5) { width:7%; } th:nth-child(6) { width:17%; } th:nth-child(7) { width:30%; }
+  .subject-name { font-size:calc(var(--u)*1.35); }
+  .subject-sub { font-size:calc(var(--u)*0.9); }
+  tbody td.espb-col { font-size:calc(var(--u)*1.05) !important; }
+  .ocena-col { font-size:calc(var(--u)*1.35); }
+  .badge { font-size:calc(var(--u)*0.8) !important; letter-spacing:0.02em !important; padding:5px 10px !important; }
+  .actions .passed-summary { flex-wrap:wrap; justify-content:flex-end; }
+  .actions .passed-summary-item { font-size:var(--u); }
+  .actions .btn-undo, .actions .btn-unenroll { font-size:calc(var(--u)*0.85); }
+  .actions .toggle-chip-text, .actions .btn-open, .actions .btn-primary-pill, .actions .btn-confirm-elective, .actions .btn-confirm-pass-inner { font-size:calc(var(--u)*0.9); }
+  .actions .btn-open, .actions .btn-primary-pill, .actions .btn-confirm-elective, .actions .btn-confirm-pass-inner { padding:8px 14px; }
+  .actions select { font-size:calc(var(--u)*0.9) !important; }
 }
 </style>
 </head>
@@ -831,12 +951,6 @@ transition: color 0.15s, border-color 0.15s;
       <div class="progress-bar-fill" id="prog-bar" style="width:0%"></div>
     </div>
     <div class="progress-lbl" id="prog-lbl">0 / 240 ЕСПБ · 0%</div>
-  </div>
-  <div id="filter-bar">
-    <button type="button" data-f="all" class="on">Све</button>
-    <button type="button" data-f="enrolled">Уписано, неположено</button>
-    <button type="button" data-f="passed">Положено</button>
-    <button type="button" data-f="none">Неуписано</button>
   </div>
   <div class="dash-avg-wrap">
     <div class="dash-card">
@@ -1301,32 +1415,6 @@ async function syncIndex() {
   try { localStorage.setItem(SYNC_KEY, '1'); } catch (e) {}
 }
 
-let FILTER = 'all';
-function applyFilter() {
-  const n = { all:0, enrolled:0, passed:0, none:0 };
-  document.querySelectorAll('.year-block').forEach(block => {
-    let shown = 0;
-    block.querySelectorAll('tr[data-id]').forEach(row => {
-      const s = getRowState(row.dataset.id);
-      const k = s.passed ? 'passed' : s.enrolled ? 'enrolled' : 'none';
-      n[k]++; n.all++;
-      const show = FILTER === 'all' || FILTER === k;
-      row.style.display = show ? '' : 'none';
-      if (show) shown++;
-    });
-    block.style.display = shown ? '' : 'none';
-  });
-  document.querySelectorAll('#filter-bar button').forEach(b => {
-    if (!b.dataset.label) b.dataset.label = b.textContent;
-    b.textContent = b.dataset.label + ' (' + n[b.dataset.f] + ')';
-    b.classList.toggle('on', b.dataset.f === FILTER);
-  });
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('#filter-bar button');
-  if (b) { FILTER = b.dataset.f; applyFilter(); }
-});
-
 function computeStatus(s) {
   if (s.passed) {
     return { text: '<span class="glyph-star"><svg class="glyph-svg gold" width="9" height="9"><use href="#ico-sparkle"></use></svg></span>ПОЛОЖЕНО', cls: 'badge-passed', withDot: false };
@@ -1399,7 +1487,6 @@ function updateYearRatios() {
 }
 
 function recalc() {
-  applyFilter();
   let passed = BASE_PASSED;
   let enrolled_pending = 0;
   let not_enrolled = 0;
