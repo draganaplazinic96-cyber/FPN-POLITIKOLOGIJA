@@ -679,6 +679,49 @@ transition: color 0.15s, border-color 0.15s;
 #btn-close-share:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 </style>
 
+
+<style>
+/* преглед за лаптоп */
+#filter-bar { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; width:100%; position:relative; z-index:1; }
+#filter-bar button { font-family:'DM Mono',monospace; font-size:11px; padding:6px 14px; border-radius:20px; cursor:pointer; background:var(--card); color:var(--subtext); border:1px solid var(--border); }
+#filter-bar button.on { color:var(--accent); border-color:var(--accent); background:rgba(200,168,108,0.12); }
+.btn-open, .btn-cancel { display:none; }
+.pass-form { display:contents; }
+@media (min-width: 900px) {
+  .eindex-wrap { padding:10px 24px 12px; }
+  .eindex-card { padding:14px 22px; align-items:center; }
+  .eindex-photo-wrap { width:84px; height:106px; }
+  .eindex-top-row { margin-bottom:4px; }
+  .eindex-program { margin-bottom:8px; }
+  .eindex-divider-strip { margin-bottom:8px; }
+  .eindex-fields { grid-template-columns:repeat(4,auto); margin-bottom:0; }
+  .eindex-foot-row { display:none; }
+  #dashboard { display:grid !important; grid-template-columns:auto auto; justify-content:center; align-items:center; gap:8px 10px !important; padding:8px 24px !important; }
+  #dashboard .dash-row { grid-column:1; grid-row:1; width:auto; flex-wrap:nowrap; gap:8px; }
+  #dashboard .dash-group { flex-wrap:nowrap; gap:8px; }
+  #dashboard .dash-card { padding:6px 12px; min-width:0; }
+  #dashboard .dash-card .num { font-size:18px; }
+  #dashboard .dash-avg-wrap { grid-column:2; grid-row:1; width:auto; border-top:0; padding:0; }
+  #dashboard .progress-wrap { grid-column:1 / -1; grid-row:2; justify-self:center; width:640px; }
+  #filter-bar { grid-column:1 / -1; grid-row:3; }
+  .content { max-width:1240px !important; }
+  table { table-layout:fixed; width:100%; }
+  th, td { padding:6px 8px !important; }
+  th:nth-child(1) { width:28%; } th:nth-child(2) { width:5%; } th:nth-child(3) { width:7%; } th:nth-child(4) { width:5%; }
+  th:nth-child(5) { width:7%; } th:nth-child(6) { width:17%; } th:nth-child(7) { width:31%; }
+  .badge { white-space:nowrap; }
+  td .actions { flex-direction:row !important; flex-wrap:wrap; justify-content:flex-end; align-items:center !important; gap:6px !important; }
+  .actions .passed-summary { display:flex; flex-direction:row; align-items:center; gap:8px; }
+  .actions .passed-summary-grade { display:none; }
+  .actions .elective-chooser { flex-direction:row; align-items:center; gap:6px; width:auto; flex:1; min-width:0; }
+  .actions .elective-chooser select { min-width:0; flex:1; }
+  .btn-open { display:inline-block; font-family:'DM Mono',monospace; font-size:10px; padding:5px 12px; border-radius:8px; cursor:pointer; background:rgba(107,165,133,0.1); color:var(--green); border:1px solid rgba(107,165,133,0.4); }
+  .actions .pass-form { display:none; }
+  .actions.open .pass-form { display:contents; }
+  .actions.open > .toggle-chip, .actions.open > .btn-open, .actions.open > .btn-unenroll { display:none; }
+  .actions.open .btn-cancel { display:inline-block; background:none; border:0; color:var(--subtext); cursor:pointer; font-size:13px; }
+}
+</style>
 </head>
 <body>
 
@@ -747,10 +790,8 @@ transition: color 0.15s, border-color 0.15s;
       </div>
       <div class="eindex-foot-row">
         <div class="eindex-barcode-wrap">
-          <div class="eindex-barcode"><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:3px"></span><span style="width:3px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:3px"></span><span style="width:3px"></span><span style="width:3px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:3px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:1px"></span></div>
-          <div class="eindex-barcode-num">0305996787821</div>
+          <div class="eindex-barcode"><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:1px"></span></div>
         </div>
-        <div class="eindex-footnote">важи уз лични податак о напретку студија</div>
       </div>
     </div>
   </div>
@@ -790,6 +831,12 @@ transition: color 0.15s, border-color 0.15s;
       <div class="progress-bar-fill" id="prog-bar" style="width:0%"></div>
     </div>
     <div class="progress-lbl" id="prog-lbl">0 / 240 ЕСПБ · 0%</div>
+  </div>
+  <div id="filter-bar">
+    <button type="button" data-f="all" class="on">Све</button>
+    <button type="button" data-f="enrolled">Уписано, неположено</button>
+    <button type="button" data-f="passed">Положено</button>
+    <button type="button" data-f="none">Неуписано</button>
   </div>
   <div class="dash-avg-wrap">
     <div class="dash-card">
@@ -1031,7 +1078,7 @@ transition: color 0.15s, border-color 0.15s;
         <td><div class="actions" data-id="lok-sam"></div></td>
       </tr>
       <tr data-id="metodologija" data-year="3" data-espb="6" data-state="not-enrolled">
-        <td><div class="subject-name">Методологија политичких наука</div></td>
+        <td><div class="subject-name">Основи методологије политичких наука</div></td>
         <td class="espb-col" style="color:var(--accent2);font-size:10.5px;">6</td>
         <td class="espb-col" style="color:var(--subtext);font-size:10px;">обавезан</td><td class="espb-col">6</td><td class="ocena-col">—</td>
         <td style="text-align:center"><span class="badge badge-na"><span class="dot">●</span> није уписан</span></td>
@@ -1218,6 +1265,68 @@ function ensureState(id) {
 }
 
 // DERIVED STATUS: statuse se uvek racuna iz enrolled/uslov/passed, nikad ne cuva kao posebna vrednost
+// усклађивање са електронским индексом и уписом за 2026/27 (једнократно, 9. 12. 2026).
+// „Остварен услов“ се не дира.
+const SYNC_KEY = 'subject-state-sync-2026-12-09';
+const PASS_ONLY = ['akad-vest']; // улази у просек као 8, а приказује се само „положила“
+const INDEKS = [ // id, оцена, рок, академска година
+  ['pol-religije',8,'Август','2025/26'],['izb-blok4',10,'Јун','2025/26'],['antropologija',7,'Мај','2025/26'],
+  ['pol-ek',8,'Јануар','2025/26'],['sav-drz',7,'Децембар','2025/26'],['strani-jezik-1',8,'Септембар','2024/25'],
+  ['pol-sis-srb',8,'Август','2024/25']
+].concat([['ist-moderne',6],['ist-antic',7],['medjunarodni',6],['osnovi-prava',8],['soc',8],['upor-pol',7],['metodologija',10],
+  ['pol-soc',9],['fil',8],['sav-pol-ek',9],['izb-blok2',7],['akad-vest',8],['ist-srp-pol',10],['uvod-pt',9]]
+  .map(([id,g]) => [id,g,'Признат испит','2016/17']));
+const UPIS = ['sav-pol-ist','ek-sis-srb','izb-blok1','pol-sis-eu','sav-pol-teor','strani-jezik-2','pol-soc-sav',
+  'izb-blok3a','izb-blok3b','javna-uprava','lok-sam','pol-kult','partije','verske','izbori','soc-ek'];
+const IZBORNI = { 'izb-blok3a':'Управљање тимовима, пројектима и ИТ', 'izb-blok3b':'Политичко комуницирање' };
+
+async function syncIndex() {
+  try {
+    if (localStorage.getItem(SYNC_KEY)) return;
+    localStorage.setItem(SYNC_KEY + '-backup', JSON.stringify(state));
+  } catch (e) { return; }
+  const passed = {};
+  INDEKS.forEach(([id,grade,rok,academicYear]) => { passed[id] = { grade, rok, academicYear }; });
+  document.querySelectorAll('tr[data-id]').forEach(row => {
+    const id = row.dataset.id, s = ensureState(id);
+    if (passed[id]) Object.assign(s, passed[id], { passed:true, enrolled:true });
+    else {
+      s.passed = false; s.grade = null; s.rok = null; s.academicYear = null;
+      s.enrolled = UPIS.includes(id);
+      if (IZBORNI[id]) s.chosenName = IZBORNI[id];
+      else if (!s.enrolled) delete s.chosenName;
+    }
+  });
+  await saveState();
+  try { localStorage.setItem(SYNC_KEY, '1'); } catch (e) {}
+}
+
+let FILTER = 'all';
+function applyFilter() {
+  const n = { all:0, enrolled:0, passed:0, none:0 };
+  document.querySelectorAll('.year-block').forEach(block => {
+    let shown = 0;
+    block.querySelectorAll('tr[data-id]').forEach(row => {
+      const s = getRowState(row.dataset.id);
+      const k = s.passed ? 'passed' : s.enrolled ? 'enrolled' : 'none';
+      n[k]++; n.all++;
+      const show = FILTER === 'all' || FILTER === k;
+      row.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    block.style.display = shown ? '' : 'none';
+  });
+  document.querySelectorAll('#filter-bar button').forEach(b => {
+    if (!b.dataset.label) b.dataset.label = b.textContent;
+    b.textContent = b.dataset.label + ' (' + n[b.dataset.f] + ')';
+    b.classList.toggle('on', b.dataset.f === FILTER);
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('#filter-bar button');
+  if (b) { FILTER = b.dataset.f; applyFilter(); }
+});
+
 function computeStatus(s) {
   if (s.passed) {
     return { text: '<span class="glyph-star"><svg class="glyph-svg gold" width="9" height="9"><use href="#ico-sparkle"></use></svg></span>ПОЛОЖЕНО', cls: 'badge-passed', withDot: false };
@@ -1290,6 +1399,7 @@ function updateYearRatios() {
 }
 
 function recalc() {
+  applyFilter();
   let passed = BASE_PASSED;
   let enrolled_pending = 0;
   let not_enrolled = 0;
@@ -1355,7 +1465,7 @@ function buildActions(actionsDiv) {
     actionsDiv.innerHTML = `
       <div class="passed-summary">
         <span class="passed-summary-item">${rok} · ${academicYear}</span>
-        ${grade ? `<span class="passed-summary-grade">оцена ${grade}</span>` : ''}
+        ${PASS_ONLY.includes(id) ? '<span class="passed-summary-grade">положила</span>' : grade ? `<span class="passed-summary-grade">оцена ${grade}</span>` : ''}
       </div>
       <div class="btn-undo" onclick="undoPass('${id}')">↩ поништи положено</div>
     `;
@@ -1391,22 +1501,26 @@ function buildActions(actionsDiv) {
     }
   } else {
     html += `
-      <select class="ocena-select" id="ocena-${id}">
+      <button type="button" class="btn-open" onclick="this.parentNode.classList.add('open')">Положила…</button>
+      <div class="pass-form">
+      <select class="ocena-select" id="ocena-${id}" ${PASS_ONLY.includes(id) ? 'hidden style="display:none"' : ''}>
         <option value="">— оцена —</option>
         ${OCENE.map(o => `<option value="${o}">${o}</option>`).join('')}
       </select>
       <select class="rok-select" id="rok-${id}">
-        <option value="">— рок (обавезно) —</option>
+        <option value="">— рок —</option>
         ${ROKS.map(r => `<option value="${r}">${r}</option>`).join('')}
       </select>
       <select class="rok-select" id="ay-${id}">
-        <option value="">— академска година (обавезно) —</option>
+        <option value="">— академска година —</option>
         ${ACADEMIC_YEARS.map(y => `<option value="${y}">${y}</option>`).join('')}
       </select>
       <label class="btn-confirm-pass" for="chk-${id}">
         <input type="checkbox" id="chk-${id}" onchange="togglePassed('${id}', this.checked)">
         <span class="btn-confirm-pass-inner">Означи као положено</span>
       </label>
+      <button type="button" class="btn-cancel" title="одустани" onclick="this.closest('.actions').classList.remove('open')">✕</button>
+      </div>
       <div class="btn-unenroll" onclick="unenrollSubject('${id}')">↩ уклони упис</div>
     `;
   }
@@ -1443,7 +1557,7 @@ async function togglePassed(id, checked) {
     const ocenaSel = document.getElementById('ocena-' + id);
     const aySel = document.getElementById('ay-' + id);
     const rok = rokSel ? rokSel.value : '';
-    const grade = ocenaSel ? parseInt(ocenaSel.value) : NaN;
+    const grade = PASS_ONLY.includes(id) ? 8 : ocenaSel ? parseInt(ocenaSel.value) : NaN;
     const academicYear = aySel ? aySel.value : '';
 
     if (!rok) {
@@ -1561,7 +1675,7 @@ function updateRowVisual(id) {
 
   if (s.passed) {
     row.classList.add('row-passed');
-    if (ocenaCell) ocenaCell.textContent = s.grade || '—';
+    if (ocenaCell) ocenaCell.textContent = PASS_ONLY.includes(id) ? 'положила' : (s.grade || '—');
   } else if (s.enrolled) {
     row.classList.add('row-enrolled');
     if (ocenaCell) ocenaCell.textContent = '—';
@@ -1884,6 +1998,7 @@ async function init() {
   }
 
   await loadState();
+  await syncIndex();
   applyStoredState();
   initActions();
   recalc();
